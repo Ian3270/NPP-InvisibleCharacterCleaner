@@ -1,0 +1,2 @@
+#define ICC_VERSION_STR "1.0.0"
+#define ICC_VERSION_NUM 1,0,0,0

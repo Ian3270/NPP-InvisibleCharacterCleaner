@@ -1,0 +1,43 @@
+name: Build
+
+# Builds and tests on every push and pull request.
+# Pushing a tag like v1.0.0 also publishes a GitHub Release with the zips attached.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MinGW-w64
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-x86-64 g++-mingw-w64-i686 zip
+
+      - name: Build, test and package
+        run: make dist
+
+      - name: Check that the tag matches src/version.h
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "v$(make -s print-version)" = "$GITHUB_REF_NAME"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
