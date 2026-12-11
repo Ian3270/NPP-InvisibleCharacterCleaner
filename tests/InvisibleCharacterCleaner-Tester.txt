@@ -1,0 +1,17 @@
+-- Converted to a space --
+NBSP[ ] NNBSP[ ] EN[ ] EM[ ] THIN[ ] HAIR[ ]
+FIGURE[ ] MATH[ ] OGHAM[ ] IDEOGRAPHIC[　] BRAILLE[⠀]
+-- Removed: zero-width and formatting --
+ZWSP[​] ZWNJ[‌] ZWJ[‍] WJ[⁠] BOM[﻿] SHY[­] CGJ[͏] VS16[️] FILLER[ㅤ] TAG[󠁁]
+-- Removed: direction marks --
+LRM[‎] RLM[‏] ALM[؜] LRE[‪] RLE[‫] PDF[‬] LRO[‭] RLO[‮] LRI[⁦] RLI[⁧] FSI[⁨] PDI[⁩]
+-- Removed: control characters --
+BEL[] BS[] VT[] FF[] ESC[] DEL[] C1[]
+-- Converted to a line break --
+LS[ ] PS[ ] NEL[]
+-- Not cleaned --
+SPACE[ ] TAB[	] café ñ ü € © “curly” ‘quotes’ – — …
+this line ends with CRLF
+this line ends with LF
+this line ends with CR
+(line endings change only with Convert line endings to LF)
